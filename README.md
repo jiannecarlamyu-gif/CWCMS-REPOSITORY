@@ -10,5 +10,26 @@ Core Capabilities
 • Role-Based Access & Reporting: Controlled access for administrators, staff, and patients alongside automated reporting.
 
 
+Submitted in Partial Fulfillment of the Requirements for
+CSPC1 – Software Engineering 1
+
+
+
+Prepared by:
+Constantino, Jazmine A
+Pajarillo, Luriel Mae D.
+Yu, Jianne Carla M.
+
+
+
+Submitted to:
+Ms. Belyn Enguerra 
+
+
+
+November 8, 2026
+
+
+
 
 
