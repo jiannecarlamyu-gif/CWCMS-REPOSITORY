@@ -5,7 +5,7 @@ date_default_timezone_set('Asia/Manila');
 
 $host = 'sql210.infinityfree.com';
 $username = 'if0_43617632';
-$password = 'JdzhjTSEzpcYe';
+$password = '*********';
 $dbname = 'if0_43617632_cwcms_db';
 
 final class MysqliStatement
