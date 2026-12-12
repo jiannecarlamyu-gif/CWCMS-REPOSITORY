@@ -1,0 +1,3 @@
+<Files "email_config.local.php">
+    Require all denied
+</Files>
