@@ -29,6 +29,11 @@ Ms. Belyn Enguerra
 
 November 8, 2026
 
+## Testing & Quality Assurance
+
+* **Manual Testing (ISO/IEC 25010):** Achieved **100% compliance** and high acceptability across 30 respondents (15 Barangay Culianan residents and 15 IT experts).
+* **Automated Testing (Cypress):** Executed 11 end-to-end test cases (`cypress/e2e/spec.cy.js`) covering Patient, Staff, and Administrator workflows with a **63.64% pass rate** (7 passed, 3 failed, 1 pending).
+
 
 
 
