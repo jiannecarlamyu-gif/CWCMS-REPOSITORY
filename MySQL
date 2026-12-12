@@ -1,0 +1,321 @@
+TABLE STRUCTURE
+Database: `if0_43617632_cwcms_db`
+`Administrator`
+CREATE TABLE `Administrator` (
+  `adminId` int(11) NOT NULL,
+  `accountId` int(11) NOT NULL,
+  `adminLevel` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`CalendarClosure`
+CREATE TABLE `CalendarClosure` (
+  `closureDate` date NOT NULL,
+  `closureName` varchar(120) NOT NULL,
+  `createdByAccountId` int(11) NOT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`HealthAssessment`
+CREATE TABLE `HealthAssessment` (
+  `assessmentId` int(11) NOT NULL,
+  `submissionId` int(11) DEFAULT NULL,
+  `patientId` varchar(20) NOT NULL,
+  `staffId` varchar(20) NOT NULL,
+  `assessmentType` varchar(50) NOT NULL,
+  `assessmentDate` date NOT NULL,
+  `notes` text DEFAULT NULL,
+  `bloodPressureSystolic` smallint(5) UNSIGNED DEFAULT NULL,
+  `bloodPressureDiastolic` smallint(5) UNSIGNED DEFAULT NULL,
+  `temperatureCelsius` decimal(4,1) DEFAULT NULL,
+  `heartRate` smallint(5) UNSIGNED DEFAULT NULL,
+  `heightCm` decimal(5,1) DEFAULT NULL,
+  `weightKg` decimal(6,1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+ `Notification`
+CREATE TABLE `Notification` (
+  `notificationId` int(11) NOT NULL,
+  `accountId` int(11) NOT NULL,
+  `message` varchar(500) NOT NULL,
+  `dateSent` datetime NOT NULL DEFAULT current_timestamp(),
+  `isRead` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`PasswordResetToken`
+CREATE TABLE `PasswordResetToken` (
+  `accountId` int(11) NOT NULL,
+  `tokenHash` varchar(64) NOT NULL,
+  `attempts` int(11) NOT NULL DEFAULT 0,
+  `expiresAt` datetime NOT NULL,
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+`Patient`
+
+
+CREATE TABLE `Patient` (
+  `patientId` varchar(20) NOT NULL,
+  `accountId` int(11) NOT NULL,
+  `birthDate` date NOT NULL,
+  `contactNo` varchar(20) DEFAULT NULL,
+  `verificationStatus` enum('Pending','Verified') NOT NULL DEFAULT 'Pending',
+  `verifiedAt` datetime DEFAULT NULL,
+  `verifiedByAccountId` int(11) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `spouseGuardian` varchar(150) DEFAULT NULL,
+  `familySerialNo` varchar(100) DEFAULT NULL,
+  `philHealthNo` varchar(100) DEFAULT NULL,
+  `occupationEducation` varchar(150) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`PatientAssessmentSubmission`
+CREATE TABLE `PatientAssessmentSubmission` (
+  `submissionId` int(11) NOT NULL,
+  `patientId` varchar(20) NOT NULL,
+  `submittedAt` datetime NOT NULL DEFAULT current_timestamp(),
+  `patientName` varchar(150) NOT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `birthDate` date DEFAULT NULL,
+  `spouseGuardian` varchar(150) DEFAULT NULL,
+  `familySerialNo` varchar(100) DEFAULT NULL,
+  `philHealthNo` varchar(100) DEFAULT NULL,
+  `occupationEducation` varchar(150) DEFAULT NULL,
+  `contactNo` varchar(30) DEFAULT NULL,
+  `chiefComplaints` text NOT NULL,
+  `photoPath` varchar(255) DEFAULT NULL,
+  `status` varchar(30) NOT NULL DEFAULT 'Pending'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+PatientDocument
+CREATE TABLE `PatientDocument` (
+  `documentId` int(10) UNSIGNED NOT NULL,
+  `patientId` varchar(20) NOT NULL,
+  `documentType` varchar(32) NOT NULL,
+  `documentLabel` varchar(100) DEFAULT NULL,
+  `storedPath` varchar(255) NOT NULL,
+  `uploadedAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`report`
+CREATE TABLE `report` (
+  `reportId` int(11) NOT NULL,
+  `adminId` int(11) NOT NULL,
+  `reportType` varchar(50) NOT NULL,
+  `generatedAt` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`Schedule`
+CREATE TABLE `Schedule` (
+  `scheduleId` int(11) NOT NULL,
+  `patientId` varchar(20) NOT NULL,
+  `dateTime` datetime NOT NULL,
+  `status` varchar(30) NOT NULL DEFAULT 'Pending'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`Staff`
+CREATE TABLE `Staff` (
+  `staffId` varchar(20) NOT NULL,
+  `accountId` int(11) NOT NULL,
+  `position` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`UserAccount`
+CREATE TABLE `UserAccount` (
+  `accountId` int(11) NOT NULL,
+  `fullName` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`WellnessProgram`
+CREATE TABLE `WellnessProgram` (
+  `programId` int(11) NOT NULL,
+  `staffId` varchar(20) NOT NULL,
+  `title` varchar(150) NOT NULL,
+  `description` text DEFAULT NULL,
+  `photoPath` varchar(255) DEFAULT NULL,
+  `colorHex` char(7) NOT NULL DEFAULT '#047857'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+`WellnessProgram
+Schedule`
+CREATE TABLE `WellnessProgramSchedule` (
+  `eventId` int(11) NOT NULL,
+  `programId` int(11) NOT NULL,
+  `eventDate` date NOT NULL,
+  `startTime` time NOT NULL,
+  `endTime` time NOT NULL,
+  `category` varchar(40) NOT NULL DEFAULT 'General',
+  `location` varchar(180) DEFAULT NULL,
+  `createdByAccountId` int(11) NOT NULL,
+  `createdAt` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+Indexes for dumped tables
+
+
+`Administrator`
+ALTER TABLE `Administrator`
+  ADD PRIMARY KEY (`adminId`),
+  ADD UNIQUE KEY `accountId` (`accountId`);
+
+
+`CalendarClosure`
+ALTER TABLE `CalendarClosure`
+  ADD PRIMARY KEY (`closureDate`);
+`HealthAssessment`
+ALTER TABLE `HealthAssessment`
+  ADD PRIMARY KEY (`assessmentId`),
+  ADD KEY `fk_assessment_patient` (`patientId`),
+  ADD KEY `fk_assessment_staff` (`staffId`),
+  ADD KEY `idx_health_assessment_submission` (`submissionId`);
+`Notification`
+ALTER TABLE `Notification`
+  ADD PRIMARY KEY (`notificationId`),
+  ADD KEY `fk_notification_account` (`accountId`);
+PasswordResetToken
+
+
+ALTER TABLE `PasswordResetToken`
+  ADD PRIMARY KEY (`accountId`);
+ `Patient`
+
+
+ALTER TABLE `Patient`
+  ADD PRIMARY KEY (`patientId`),
+  ADD UNIQUE KEY `accountId` (`accountId`),
+  ADD KEY `idx_patient_verification_status` (`verificationStatus`);
+`PatientAssessmentSubmission`
+ALTER TABLE `PatientAssessmentSubmission`
+  ADD PRIMARY KEY (`submissionId`),
+  ADD KEY `idx_patient_assessment_submission_patient_date` (`patientId`,`submittedAt`);
+`PatientDocument`
+ALTER TABLE `PatientDocument`
+  ADD PRIMARY KEY (`documentId`),
+  ADD KEY `idx_patient_document_patient` (`patientId`,`uploadedAt`);
+`report`
+
+
+ALTER TABLE `report`
+  ADD PRIMARY KEY (`reportId`),
+  ADD KEY `fk_report_admin` (`adminId`);
+`Schedule`
+ALTER TABLE `Schedule`
+  ADD PRIMARY KEY (`scheduleId`),
+  ADD KEY `fk_schedule_patient` (`patientId`),
+  ADD KEY `idx_schedule_datetime` (`dateTime`);
+`Staff`
+ALTER TABLE `Staff`
+  ADD PRIMARY KEY (`staffId`),
+  ADD UNIQUE KEY `accountId` (`accountId`);
+ `UserAccount`
+ALTER TABLE `UserAccount`
+  ADD PRIMARY KEY (`accountId`),
+  ADD UNIQUE KEY `email` (`email`);
+`WellnessProgram`
+ALTER TABLE `WellnessProgram`
+  ADD PRIMARY KEY (`programId`),
+  ADD KEY `fk_program_staff` (`staffId`);
+`WellnessProgramSchedule`
+ALTER TABLE `WellnessProgramSchedule`
+  ADD PRIMARY KEY (`eventId`),
+  ADD KEY `idx_wellness_program_schedule_date` (`eventDate`,`startTime`),
+  ADD KEY `idx_wellness_program_schedule_program` (`programId`),
+  ADD KEY `fk_wellness_program_schedule_account` (`createdByAccountId`);
+AUTO_INCREMENT for dumped tables
+
+
+`Administrator`
+
+
+ALTER TABLE `Administrator`
+  MODIFY `adminId` int(11) NOT NULL AUTO_INCREMENT;
+
+
+`HealthAssessment`
+ALTER TABLE `HealthAssessment`
+  MODIFY `assessmentId` int(11) NOT NULL AUTO_INCREMENT;
+`Notification`
+ALTER TABLE `Notification`
+  MODIFY `notificationId` int(11) NOT NULL AUTO_INCREMENT;
+`PatientAssessmentSubmission`
+ALTER TABLE `PatientAssessmentSubmission`
+  MODIFY `submissionId` int(11) NOT NULL AUTO_INCREMENT;
+`PatientDocument`
+ALTER TABLE `PatientDocument`
+  MODIFY `documentId` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+
+`report`
+ALTER TABLE `report`
+  MODIFY `reportId` int(11) NOT NULL AUTO_INCREMENT;
+`Schedule`
+ALTER TABLE `Schedule`
+  MODIFY `scheduleId` int(11) NOT NULL AUTO_INCREMENT;
+`UserAccount`
+ALTER TABLE `UserAccount`
+  MODIFY `accountId` int(11) NOT NULL AUTO_INCREMENT;
+`WellnessProgram`
+ALTER TABLE `WellnessProgram`
+  MODIFY `programId` int(11) NOT NULL AUTO_INCREMENT;
+`WellnessProgramSchedule`
+ALTER TABLE `WellnessProgramSchedule`
+  MODIFY `eventId` int(11) NOT NULL AUTO_INCREMENT;
+ Constraints for dumped tables
+
+
+`Administrator`
+ALTER TABLE `Administrator`
+  ADD CONSTRAINT `fk_admin_account` FOREIGN KEY (`accountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+
+`HealthAssessment`
+ALTER TABLE `HealthAssessment`
+  ADD CONSTRAINT `fk_assessment_patient` FOREIGN KEY (`patientId`) REFERENCES `Patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_assessment_staff` FOREIGN KEY (`staffId`) REFERENCES `Staff` (`staffId`) ON UPDATE CASCADE;
+`Notification`
+ALTER TABLE `Notification`
+  ADD CONSTRAINT `fk_notification_account` FOREIGN KEY (`accountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
+`PasswordResetToken`
+ALTER TABLE `PasswordResetToken`
+  ADD CONSTRAINT `PasswordResetToken_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE;
+`Patient`
+
+
+ALTER TABLE `Patient`
+  ADD CONSTRAINT `fk_patient_account` FOREIGN KEY (`accountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
+`PatientAssessmentSubmission`
+ALTER TABLE `PatientAssessmentSubmission`
+  ADD CONSTRAINT `fk_patient_assessment_submission_patient` FOREIGN KEY (`patientId`) REFERENCES `Patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+
+`report`
+ALTER TABLE `report`
+  ADD CONSTRAINT `fk_report_admin` FOREIGN KEY (`adminId`) REFERENCES `Administrator` (`adminId`) ON UPDATE CASCADE;
+
+
+`Schedule`
+ALTER TABLE `Schedule`
+  ADD CONSTRAINT `fk_schedule_patient` FOREIGN KEY (`patientId`) REFERENCES `Patient` (`patientId`) ON DELETE CASCADE ON UPDATE CASCADE;
+`Staff`
+ALTER TABLE `Staff`
+  ADD CONSTRAINT `fk_staff_account` FOREIGN KEY (`accountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+
+`WellnessProgram`
+ALTER TABLE `WellnessProgram`
+  ADD CONSTRAINT `fk_program_staff` FOREIGN KEY (`staffId`) REFERENCES `Staff` (`staffId`) ON UPDATE CASCADE;
+
+
+`WellnessProgramSchedule`
+ALTER TABLE `WellnessProgramSchedule`
+  ADD CONSTRAINT `fk_wellness_program_schedule_account` FOREIGN KEY (`createdByAccountId`) REFERENCES `UserAccount` (`accountId`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_wellness_program_schedule_program` FOREIGN KEY (`programId`) REFERENCES `WellnessProgram` (`programId`) ON DELETE CASCADE ON UPDATE CASCADE;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
